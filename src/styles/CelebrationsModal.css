@@ -1,0 +1,273 @@
+.celebrations-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background-color: rgba(20, 17, 14, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: fadeIn 0.25s ease-out;
+}
+
+.celebrations-modal {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #211f1a;
+  border: 1px solid rgba(208, 176, 122, 0.3);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  color: #f4f0e8;
+  border-radius: 2px;
+  overflow: hidden;
+  animation: modalSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.celebrations-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 1.75rem 2rem 1.25rem;
+  border-bottom: 1px solid rgba(212, 205, 192, 0.12);
+  background: rgba(33, 31, 26, 0.95);
+}
+
+.celebrations-eyebrow {
+  display: block;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #d0b07a;
+  margin-bottom: 0.35rem;
+}
+
+.celebrations-titles h2 {
+  font-family: var(--font-heading, 'Cormorant Garamond', serif);
+  font-size: 1.85rem;
+  font-weight: 400;
+  color: #f4f0e8;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.35rem;
+}
+
+.celebrations-subtitle {
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: 0.8125rem;
+  color: #b8b2a5;
+  margin: 0;
+}
+
+.celebrations-close {
+  background: transparent;
+  border: 1px solid rgba(208, 176, 122, 0.25);
+  color: #b8b2a5;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  margin-left: 1rem;
+}
+
+.celebrations-close:hover {
+  color: #f4f0e8;
+  border-color: #d0b07a;
+  transform: rotate(90deg);
+}
+
+.celebrations-body {
+  padding: 1.5rem 2rem 2rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #d0b07a rgba(212, 205, 192, 0.1);
+}
+
+.celebrations-actions-top {
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.calendar-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  border: 1px solid rgba(208, 176, 122, 0.5);
+  color: #d0b07a;
+  padding: 0.55rem 1.1rem;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.25s ease;
+}
+
+.calendar-btn-primary:hover {
+  background: rgba(208, 176, 122, 0.1);
+  border-color: #d0b07a;
+  color: #f4f0e8;
+}
+
+.celebrations-timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.celebration-item {
+  display: flex;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(212, 205, 192, 0.08);
+  border-radius: 2px;
+  transition: border-color 0.2s ease;
+}
+
+.celebration-item:hover {
+  border-color: rgba(208, 176, 122, 0.3);
+}
+
+.celebration-number {
+  font-family: var(--font-heading, 'Cormorant Garamond', serif);
+  font-size: 1.35rem;
+  color: #d0b07a;
+  font-weight: 500;
+  line-height: 1;
+  padding-top: 0.2rem;
+}
+
+.celebration-content {
+  flex: 1;
+}
+
+.celebration-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.celebration-date {
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #d0b07a;
+}
+
+.celebration-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: 0.75rem;
+  color: #b8b2a5;
+}
+
+.celebration-name {
+  font-family: var(--font-heading, 'Cormorant Garamond', serif);
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: #f4f0e8;
+  margin: 0 0 0.35rem;
+}
+
+.celebration-venue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: 0.8125rem;
+  color: #b8b2a5;
+  margin: 0 0 0.5rem;
+}
+
+.celebration-desc {
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: 0.8125rem;
+  color: #b8b2a5;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.celebrations-footer {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(212, 205, 192, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+}
+
+.celebrations-note {
+  font-family: var(--font-heading, 'Cormorant Garamond', serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: #b8b2a5;
+  margin: 0;
+}
+
+.celebrations-hashtag {
+  font-family: var(--font-heading, 'Cormorant Garamond', serif);
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #d0b07a;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .celebrations-header {
+    padding: 1.25rem 1.25rem 1rem;
+  }
+  .celebrations-body {
+    padding: 1rem 1.25rem 1.5rem;
+  }
+  .celebration-item {
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+  .celebrations-titles h2 {
+    font-size: 1.5rem;
+  }
+}
